@@ -1,0 +1,16 @@
+import {readyGame} from './ready-game.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dispatch,BOARD,rent} from '../dist/engine.js';
+import {encodeSave,parseSave} from '../dist/storage.js';
+const make=()=>readyGame(['Ada','Efe'],'tr',true,()=>.999);
+const go=(s,type,extra={},rng)=>dispatch(s,{type,actor:s.phase==='auction'?s.auction.next:s.phase==='trade'?s.trade.to:s.active,...extra},rng);
+const roll=(s,a,b)=>{const q=[(a-.5)/6,(b-.5)/6];return go(s,'roll',{},()=>q.shift()??.5)};
+const rejects=s=>assert.throws(()=>parseSave(encodeSave(s)));
+test('bozuk geliştirme grubu kaydı reddedilir',()=>{let s=make();s.assets[1]={owner:0,level:1,mortgaged:false};rejects(s);s.assets[3].owner=0;assert.doesNotThrow(()=>parseSave(encodeSave(s)));s.assets[1].level=3;rejects(s)});
+test('yetersiz nakitli satın alma kaydı reddedilir',()=>{let s=roll(make(),1,2);s.players[0].cash=0;rejects(s)});
+test('müzayede konumu ve pas geçmişi doğrulanır',()=>{let s=go(go(roll(make(),1,2),'auction'),'bid',{amount:10});let bad=structuredClone(s);bad.auction.tile=1;rejects(bad);bad=structuredClone(s);bad.auction.passed.push(s.auction.leader);rejects(bad)});
+test('gözaltı borcunun devamı için gerçek zar durumu gerekir',()=>{let s=make();s.players[0].pos=10;s.players[0].jailed=true;s.players[0].attempts=2;s.players[0].cash=0;s=roll(s,1,2);assert.equal(s.debt.resume,'jailMove');assert.doesNotThrow(()=>parseSave(encodeSave(s)));s.dice=[];rejects(s)});
+test('boş ve geliştirilmiş grup içeren bekleyen ticaret reddedilir',()=>{let s=make();s.phase='manage';s.assets[1].owner=0;s.assets[3].owner=0;s=go(s,'offer',{trade:{to:1,give:[1],take:[],giveCash:0,takeCash:0}});let bad=structuredClone(s);bad.offers[0].give=[];rejects(bad);bad=structuredClone(s);bad.assets[1].level=1;rejects(bad)});
+test('bankaya iflas mülkü temizler; oyuncu alacaklısı olmayan transfer',()=>{let s=make();s.phase='debt';s.debt={amount:1000,creditor:null,resume:'manage'};s.players[0].cash=0;s.assets[1].owner=0;s=go(s,'bankrupt');assert.equal(s.phase,'finished');assert.deepEqual(s.assets[1],{owner:null,level:0,mortgaged:false});assert.equal(s.players[1].cash,1500)});
+test('grup geliştirmesi en fazla 5; piyasa kira üst sınırı',()=>{let s=make();s.phase='manage';s.players[0].cash=10000;s.assets[1].owner=0;s.assets[3].owner=0;for(let i=0;i<5;i++){s=go(s,'build',{tile:1});s=go(s,'build',{tile:3})}assert.throws(()=>go(s,'build',{tile:1}));s.round=4;assert.equal(rent(s,1),230);});

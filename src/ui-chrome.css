@@ -1,0 +1,86 @@
+/* Shared MasaPort shell. Keep board and pitch styling local to their games. */
+:root{--mp-bg:#10151b;--mp-panel:#1b232d;--mp-inset:#151d26;--mp-raised:#222d38;--mp-hover:#2b3946;--mp-gold:#d8b477;--mp-ivory:#f4f1e9;--mp-muted:#aab6c4;--mp-line:#f4f1e926;--mp-line-control:#f4f1e944;--mp-radius:10px;--mp-panel-radius:16px;--mp-focus:3px solid var(--mp-gold)}
+.mp-navbar,.mp-navbar *,.mp-settings-dialog,.mp-settings-dialog *{box-sizing:border-box}
+body .mp-navbar,#app.mp-game .mp-navbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:12px;min-height:76px;padding:8px clamp(12px,2vw,30px);margin:0;max-width:none;align-items:center;border-bottom:1px solid var(--mp-line);background:var(--mp-bg);color:var(--mp-ivory)}
+.mp-navbar-brand,.mp-navbar-center,.mp-navbar-actions{min-width:0}
+.mp-navbar-center{text-align:center}
+.mp-navbar-actions{justify-self:end;display:flex;gap:8px;align-items:center}
+.mp-brand-lockup,.mp-game-identity{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+.mp-brand-lockup svg,.mp-navbar-actions svg{width:28px;height:28px;flex:none;color:var(--mp-gold)}
+.mp-brand-name{font:750 1.28rem/1 system-ui,sans-serif;white-space:nowrap;letter-spacing:-.05em}
+.mp-brand-name span{color:var(--mp-gold)}
+.mp-game-identity{text-align:left;max-width:100%}
+.mp-identity-copy{min-width:0}
+.mp-identity-copy strong{display:block;font:600 clamp(1.25rem,2.5vw,2.05rem)/1.08 Georgia,serif;text-wrap:balance;color:var(--mp-ivory)}
+.mp-identity-copy small{display:block;font:700 .64rem/1.25 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--mp-gold);margin-top:4px}
+.mp-identity-copy small[hidden]{display:none}
+.mp-identity-mark{width:42px;height:42px;flex:none;display:grid;place-items:center;background:#d8b47714;border:1px solid #d8b47755;border-radius:12px;color:var(--mp-gold)}
+.mp-identity-mark svg{width:26px;height:26px}
+.mp-identity-arena .mp-identity-mark{background:#74ca9a14;border-color:#74ca9a60;color:#a1ddb7}
+:is(body,#app) .mp-navbar .mp-nav-home{cursor:pointer;margin:0;box-shadow:none;transform:none;filter:none;transition:none;display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:4px;background:transparent;border:1px solid transparent;border-radius:var(--mp-radius);text-decoration:none;color:var(--mp-ivory)}
+:is(body,#app) .mp-navbar-actions button,.mp-ui-button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:var(--mp-radius);border:1px solid var(--mp-line-control);background:var(--mp-raised);color:var(--mp-ivory);font:650 .875rem/1.25 system-ui,sans-serif;cursor:pointer}
+.mp-navbar-actions button[hidden]{display:none}
+.mp-navbar-actions svg{width:17px;height:17px}
+.mp-navbar :focus-visible,.mp-settings-dialog :focus-visible{outline:var(--mp-focus);outline-offset:3px}
+.mp-ui-button:hover,:is(body,#app) .mp-navbar-actions button:hover{background:var(--mp-hover)}
+.mp-ui-button.primary{background:var(--mp-gold);color:var(--mp-bg);border-color:transparent}
+.mp-ui-button.primary:hover{background:#e6c894;color:var(--mp-bg)}
+dialog.mp-settings-dialog,#app dialog.mp-settings-dialog{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);max-width:none;padding:0;margin:auto;border:1px solid var(--mp-line-control);border-radius:var(--mp-panel-radius);color:var(--mp-ivory);background:var(--mp-panel);box-shadow:0 22px 70px #0008;overflow:hidden;text-align:left}
+.mp-confirm::backdrop,.mp-settings-dialog::backdrop{background:#080d15bb;backdrop-filter:blur(4px)}
+dialog.mp-settings-dialog .mp-preferences{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;max-height:calc(100dvh - 26px)}
+.mp-settings-head,.mp-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px clamp(13px,3vw,23px)}
+.mp-settings-head{border-bottom:1px solid var(--mp-line)}
+.mp-settings-head h2{color:var(--mp-ivory);font:500 1.9rem/1.1 Georgia,serif;margin:3px 0 0}
+.mp-settings-head p{color:var(--mp-gold);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin:0}
+#app .mp-settings-dialog .mp-settings-close,.mp-settings-dialog .mp-settings-close{min-width:44px;padding:0;font-size:1.35rem}
+.mp-settings-body{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:12px;padding:12px clamp(13px,3vw,23px) 16px}
+.mp-settings-body fieldset{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;padding:9px 12px 12px;margin:0;border:1px solid var(--mp-line);background:var(--mp-inset);border-radius:var(--mp-radius)}
+.mp-settings-body legend{font-weight:750;padding:0 6px;color:var(--mp-gold)}
+.mp-setting{min-width:0;display:grid;align-content:start;gap:5px;font-size:.875rem;font-weight:650}
+.mp-setting.mp-setting-toggle{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.mp-settings-body .mp-setting input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--mp-gold)}
+.mp-setting select{width:100%;min-height:44px;font:inherit;padding:6px 9px;border-radius:var(--mp-radius);background:var(--mp-raised);color:var(--mp-ivory);border:1px solid var(--mp-line-control)}
+.mp-setting input[type=range]{width:100%;min-height:34px;accent-color:var(--mp-gold)}
+.mp-settings-note{margin:0;color:var(--mp-muted);font-size:.8rem}
+.mp-settings-footer{justify-content:flex-end;border-top:1px solid var(--mp-line);background:var(--mp-panel)}
+@media(max-width:620px){
+ body .mp-navbar,#app.mp-game .mp-navbar{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;padding-inline:8px;min-height:62px}
+ .mp-navbar .mp-brand-name,.mp-navbar .mp-nav-settings-label{display:none}
+ :is(body,#app) .mp-navbar-actions button{width:44px;padding-inline:4px}
+ .mp-game-identity{gap:6px}
+ .mp-identity-copy strong{font-size:clamp(1rem,4.5vw,1.35rem)}
+ .mp-identity-mark{width:32px;height:32px;border-radius:9px}
+ .mp-identity-mark svg{width:21px;height:21px}
+ .mp-settings-body fieldset{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Shared spacing for game panels and preferences */
+:root{--mp-pad:clamp(12px,1.3vw,18px);--mp-gap:clamp(8px,.8vw,12px);--mp-title:clamp(1.45rem,2.1vw,1.85rem)}
+.mp-settings-dialog .mp-settings-head,.mp-settings-dialog .mp-settings-footer{padding:10px var(--mp-pad);gap:var(--mp-gap)}
+.mp-settings-dialog .mp-settings-head h2{font-size:var(--mp-title)}
+.mp-settings-dialog .mp-settings-body{padding:var(--mp-gap) var(--mp-pad);gap:var(--mp-gap)}
+.mp-settings-dialog .mp-settings-body fieldset{gap:6px 12px;padding:6px 10px 10px;border:none;border-radius:10px}
+.mp-settings-dialog .mp-setting{min-height:44px}
+.mp-settings-dialog .mp-settings-footer{flex-shrink:0}
+/* Guest label lives in the hub navbar, not in a second strip. */
+.mp-nav-guest{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mp-muted);font-size:.83rem;font-weight:650}
+.mp-navbar-actions .mp-nav-guest svg{width:16px;height:16px;flex:none}
+@media(max-width:620px){
+ #app .mp-navbar:has(.mp-nav-guest){grid-template-columns:minmax(96px,1fr) minmax(0,auto) minmax(96px,1fr)}
+ .mp-navbar:has(.mp-nav-guest) .mp-navbar-actions{gap:5px}
+ .mp-navbar-actions .mp-nav-guest svg{display:none}
+ .mp-nav-guest{font-size:.72rem}
+}
+@media(max-width:600px){.mp-settings-footer button{flex:1;min-height:44px}}
+
+dialog.mp-confirm{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:22px;border:1px solid var(--mp-line-control);border-radius:var(--mp-panel-radius);background:var(--mp-panel);color:var(--mp-ivory);box-shadow:0 22px 70px #0008;text-align:left;overflow-wrap:anywhere}
+.mp-confirm h2{font:500 1.75rem/1.2 Georgia,serif;margin:0;color:var(--mp-ivory)}
+.mp-confirm p{margin:12px 0 20px;font:1rem/1.5 system-ui;color:var(--mp-muted)}
+.mp-confirm>div{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid var(--mp-line)}
+.mp-confirm .mp-ui-button{flex:1 1 130px;min-height:44px}
+.mp-confirm button:focus-visible{outline:var(--mp-focus);outline-offset:3px}
+
+.mp-trade-confirm-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:10px;margin:0 0 16px}
+.mp-trade-confirm-summary>div{padding:12px;background:var(--mp-bg,#111923);border:1px solid var(--mp-line);border-radius:8px}
+.mp-trade-confirm-summary strong{display:block;color:var(--mp-ivory);font-size:.9rem}
+.mp-trade-confirm-summary ul{margin:6px 0 0;padding-left:18px;font-size:.9rem;color:var(--mp-muted)}

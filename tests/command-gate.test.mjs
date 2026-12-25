@@ -1,0 +1,9 @@
+import {readyGame} from './ready-game.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {CommandGate} from '../dist/command-gate.js';
+const make=()=>{let q=[.01,.2];return new CommandGate('game-a',readyGame(['Ada','Efe'],'tr',true,()=>.999),()=>q.shift()??.999)};
+const cmd=(type,expectedVersion=0,requestId='req-00001',more={})=>({gameId:'game-a',requestId,expectedVersion,action:{type,...more}});
+test('online çekirdeği: seat yetkisi ve istemciden actor enjeksiyonu',()=>{let g=make();assert.equal(g.handle(1,cmd('roll')).code,'ILLEGAL_MOVE');assert.equal(g.handle(1,cmd('roll',0,'req-00002',{actor:0})).code,'BAD_REQUEST');assert.equal(g.snapshot().version,0)});
+test('online çekirdeği: aynı istek ikinci kez tahsilat yapmaz',()=>{let g=make();assert.equal(g.handle(0,cmd('roll')).ok,true);let buy=cmd('buy',1,'req-00002');assert.equal(g.handle(0,buy).ok,true);assert.equal(g.handle(0,buy).replayed,true);assert.equal(g.snapshot().players[0].cash,1410);assert.equal(g.snapshot().version,2);assert.equal(g.handle(0,cmd('end',2,'req-00002')).code,'ID_REUSE')});
+test('online çekirdeği: eski versiyon ve başka oyun reddedilir',()=>{let g=make();assert.equal(g.handle(0,cmd('roll')).ok,true);assert.equal(g.handle(0,cmd('buy',0,'req-00003')).code,'STALE_VERSION');assert.equal(g.handle(0,{...cmd('buy',1),gameId:'game-b'}).code,'WRONG_GAME')});
+test('online çekirdeği: snapshot deste veya referans sızıntısı yapmaz',()=>{let g=make();let v=g.snapshot();assert.equal('deck' in v,false);assert.equal('discard' in v,false);v.players[0].cash=0;assert.equal(g.snapshot().players[0].cash,1500)});
+test('online çekirdeği: geçersiz payload state değiştirmez',()=>{let g=make();for(const p of [null,[],{},cmd('bid',0,'req-00001',{amount:-1}),cmd('roll',0,'req-00001',{dice:[6,6]}),cmd('offer',0,'req-00001',{trade:{to:1,give:[100],take:[],giveCash:0,takeCash:0}})])assert.equal(g.handle(0,p).ok,false);assert.equal(g.snapshot().version,0)});

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: masaport-portfolio-demo
+    runtime: node
+    plan: free
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '26.15.0'
+      - key: SKIP_INSTALL_DEPS
+        value: 'true'
+
