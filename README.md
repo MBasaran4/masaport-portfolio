@@ -15,7 +15,7 @@ A modular multiplayer browser-game project by Mücahit Başaran. MasaPort brings
 
 ## Screenshots
 
-Screenshots captured from this portfolio edition, using fictional test rooms and fixtures.
+Current development interface previews, captured in local demo sessions with the portfolio’s fictional football fixtures and generic property buildings. The public source remains the independently runnable, reviewed portfolio snapshot; the newest visual changes are showcased here.
 
 ![MasaPort game hub](docs/screenshots/hub.png)
 
@@ -26,6 +26,8 @@ Screenshots captured from this portfolio edition, using fictional test rooms and
 | ![5v5 result](docs/screenshots/football-match.png) | ![101 Okey table](docs/screenshots/101-desktop.png) |
 | **Japon Okeyi** | **Mobile 101 Okey** |
 | ![Column-based Okey](docs/screenshots/japon-desktop.png) | ![Mobile Okey](docs/screenshots/101-mobile.png) |
+| **Auction Arena entrance** | **Themed settings** |
+| ![Football Edition entrance](docs/screenshots/arena-setup.png) | ![Shared game settings](docs/screenshots/settings.png) |
 
 ## Getting started
 
